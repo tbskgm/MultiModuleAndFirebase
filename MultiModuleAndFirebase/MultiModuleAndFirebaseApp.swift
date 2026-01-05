@@ -2,16 +2,31 @@
 //  MultiModuleAndFirebaseApp.swift
 //  MultiModuleAndFirebase
 //
-//  Created by 小駒翼 on 2025/12/28.
-//
 
 import SwiftUI
+import UIKit
+
+import MAFpackage
 
 @main
 struct MultiModuleAndFirebaseApp: App {
+    // register app delegate for Firebase setup
+    @UIApplicationDelegateAdaptor(AppDelegate.self) var delegate
+    
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            AppRootView()
         }
+    }
+}
+
+class AppDelegate: UIResponder, UIApplicationDelegate {
+
+    // MARK: - Application Lifecycle
+
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        FirebaseApp.configure()
+
+        return true
     }
 }
